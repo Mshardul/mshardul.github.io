@@ -75,7 +75,7 @@ const techIcon: Record<string, string> = Object.fromEntries(
         <div class="rows">
           {education.map((item) => (
             <div class="row row--education">
-              <b>{item.degree}</b>
+              <b>{item.href ? <a href={item.href}>{item.degree}</a> : item.degree}</b>
               <span>{item.institution}</span>
               <em>{item.years}</em>
             </div>

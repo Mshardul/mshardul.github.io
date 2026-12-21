@@ -15,7 +15,14 @@ const { label, lead, crumb } = Astro.props;
 <div class="page-head">
   <div class="container">
     {label && <p class="eyebrow">{label}</p>}
-    {crumb && <div class="breadcrumb"><a href="/projects">Projects</a> / {crumb}</div>}
+    {crumb && (
+      <div class="breadcrumb">
+        {/* Restore the link once individual project pages are ready.
+        <a href="/projects">Projects</a>
+        */}
+        Projects / {crumb}
+      </div>
+    )}
     <h1><slot /></h1>
     {lead && <p class="lead">{lead}</p>}
     <slot name="after" />

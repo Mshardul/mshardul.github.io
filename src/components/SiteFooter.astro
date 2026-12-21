@@ -1,6 +1,7 @@
 ---
 import "../styles/components/site-footer.css";
 import { profile } from "../content/profile.ts";
+import { profiles } from "../lib/contact.ts";
 import { hasResume, RESUME_URL } from "../lib/site.ts";
 ---
 
@@ -9,10 +10,17 @@ import { hasResume, RESUME_URL } from "../lib/site.ts";
     <div>
       <b>{profile.name}</b>
       <p>Backend Engineering Lead · Dehradun, India · Remote</p>
+      <p class="site-footer__profiles">
+        {profiles.map((item) => (
+          <a href={item.href} rel="me">{item.label}</a>
+        ))}
+      </p>
     </div>
     <nav aria-label="Footer">
       <a href="/experience">Experience</a>
+      {/* Restore once individual project pages are ready.
       <a href="/projects">Projects</a>
+      */}
       <a href="/build-with-me">Build with me</a>
       <a href="#" data-mail>Email</a>
       {hasResume && <a href={RESUME_URL} download>Resume</a>}

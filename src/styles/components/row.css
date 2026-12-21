@@ -123,6 +123,15 @@
   color: var(--ink);
 }
 
+.row--education b a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.row--education b a:hover {
+  color: var(--blue);
+}
+
 .row--education span {
   color: var(--text);
 }
