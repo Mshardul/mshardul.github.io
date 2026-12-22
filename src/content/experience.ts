@@ -18,7 +18,7 @@ export const roles: Role[] = [
     title: "Senior Software Engineer I",
     start: "May 2025",
     end: "Present",
-    scope: "Led and mentored 3 backend engineers; informal lead",
+    scope: "Led and mentored 3 backend engineers",
     highlights: [
       "Led the backend team from first commit to go-live.",
       "Built the scheduling layer and hardened the distributed ingestion pipeline.",
@@ -49,7 +49,7 @@ export const roles: Role[] = [
     title: "SDE IV",
     start: "Oct 2022",
     end: "Jun 2024",
-    scope: "Led a team of up to 12 developers; informal lead",
+    scope: "Led a team of up to 12 developers",
     highlights: [
       "Led a payments team of up to 12 developers.",
       "Designed on-site multi-gateway payments across multiple providers.",

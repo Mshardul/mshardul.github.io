@@ -20,5 +20,5 @@ export const stats = [
   { value: "7+", label: "Years of professional experience" },
   { value: "12", label: "Developers led at once, on a payments team" },
   { value: "4", label: "Payment providers behind one orchestrator" },
-  { value: "0 → live", label: "first commit to go-live, as backend lead" },
+  { value: "0 → live", label: "First commit to go-live, as backend lead" },
 ];

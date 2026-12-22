@@ -34,6 +34,7 @@ export const education: Education[] = [
     degree: "Claude Certified Developer – Foundations",
     institution: "Anthropic",
     years: "Oct 2026",
+    href: "https://www.credly.com/badges/e9c177c4-f56b-43b8-b63f-c91bc7cd233d/linked_in_profile",
     certification: true,
   },
 ];
