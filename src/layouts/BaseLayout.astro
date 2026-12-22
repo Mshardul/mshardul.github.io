@@ -16,6 +16,7 @@ import SiteHeader from "../components/SiteHeader.astro";
 import SiteFooter from "../components/SiteFooter.astro";
 import { inlineThemeScript } from "../scripts/init.ts";
 import { INDEXABLE } from "../lib/site.ts";
+import { meta } from "../content/meta.ts";
 
 interface Props {
   title: string;
@@ -26,6 +27,9 @@ interface Props {
 const { title, description, current } = Astro.props;
 
 const themeScript = inlineThemeScript();
+const site = Astro.site ?? new URL("https://mshardul.github.io");
+const canonical = new URL(Astro.url.pathname, site).href;
+const shareImage = new URL("/og.png", site).href;
 ---
 
 <!DOCTYPE html>
@@ -36,6 +40,20 @@ const themeScript = inlineThemeScript();
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Shardul Lingwal" />
+    <meta property="og:title" content={meta.home.title} />
+    <meta property="og:description" content={meta.home.description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={shareImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Shardul Lingwal, Backend Engineering Lead" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={meta.home.title} />
+    <meta name="twitter:description" content={meta.home.description} />
+    <meta name="twitter:image" content={shareImage} />
     {INDEXABLE ? null : (
       <meta name="robots" content="noindex, nofollow" />
     )}

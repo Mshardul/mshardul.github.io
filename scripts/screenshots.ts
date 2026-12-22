@@ -20,8 +20,6 @@ import { existsSync, readFileSync, statSync, mkdirSync } from "node:fs";
 import { extname, join, resolve } from "node:path";
 import { parseArgs } from "node:util";
 import { chromium, webkit, type Browser, type BrowserType } from "playwright";
-import { projects } from "../src/content/projects.ts";
-
 const DIST = resolve("dist");
 const REPO = resolve(".");
 const OUT_ROOT = resolve(".screenshots");
@@ -37,8 +35,8 @@ const VIEWS: View[] = [
   ...homeSections.map((id) => ({ name: `home-${id}`, url: `/#${id}`, full: false })),
   { name: "home-menu-open", url: "/", full: false, click: ".menu-toggle" },
   { name: "experience", url: "/experience", full: true },
-  { name: "projects", url: "/projects", full: true },
-  ...projects.map((p) => ({ name: `project-${p.slug}`, url: `/projects/${p.slug}`, full: true })),
+  // Restore once individual project pages are ready. /projects redirects to /coming-soon.
+  // { name: "projects", url: "/projects", full: true },
   { name: "build-with-me", url: "/build-with-me", full: true },
   { name: "coming-soon", url: "/coming-soon", full: true },
   { name: "not-found", url: "/404.html", full: true },
